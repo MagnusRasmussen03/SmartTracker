@@ -1,7 +1,7 @@
-package com.rps;
+package com.smarttracker;
 
 public class Habit {
-    private String name;
+    private final String name;
     private boolean isCompleted;
 
     public Habit(String name){
@@ -9,6 +9,13 @@ public class Habit {
         this.isCompleted = false;
     }
 
+    public void markAsDone(){
+        this.isCompleted = true;
+    }
+
+    /*
+    Accessor methods
+     */
     public boolean isCompleted() {
         return isCompleted;
     }
@@ -16,4 +23,5 @@ public class Habit {
     public String getName() {
         return name;
     }
+
 }
