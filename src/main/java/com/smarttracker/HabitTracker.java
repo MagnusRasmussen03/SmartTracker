@@ -20,4 +20,14 @@ public class HabitTracker {
     public int getTotalHabits(){
         return habits.size();
     }
+
+    public int completedHabitsCount(){
+        int completedCount = 0;
+        for(Habit h : habits){
+            if(h.isCompleted()){
+                completedCount++;
+            }
+        }
+        return completedCount;
+    }
 }
