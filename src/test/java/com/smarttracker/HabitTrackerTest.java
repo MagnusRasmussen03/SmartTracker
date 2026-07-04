@@ -40,4 +40,21 @@ public class HabitTrackerTest {
         //Assert
         assertEquals(2, completedCount, "Tracker should have exactly 2 completed habits");
     }
+
+    @Test
+    void shouldHandleDifferentTypesOfHabitsUsingPolymorphism() {
+        HabitTracker tracker = new HabitTracker();
+
+        Habit simpleHabit = new Habit("Remember creatine");
+        MeasureableHabit runHabit = new MeasureableHabit("Run 5 km", 5.0);
+
+        simpleHabit.markAsDone();
+        runHabit.addProgress(5.0);
+
+        tracker.addHabit(simpleHabit);
+        tracker.addHabit(runHabit);
+
+        assertEquals(2, tracker.getTotalHabits(), "Tracker should contain 2 habits");
+        assertEquals(2, tracker.completedHabitsCount(), "Tracker should count both types of habits who are completed");
+    }
 }
