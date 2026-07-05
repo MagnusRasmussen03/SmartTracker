@@ -23,6 +23,6 @@ public class HabitTest {
         myHabit.markAsDone();
 
         //Assert
-        assertEquals(true, myHabit.isCompleted(), "The habit should be marked as done");
+        assertTrue(myHabit.isCompleted(), "The habit should be marked as done");
     }
 }

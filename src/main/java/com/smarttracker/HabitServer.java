@@ -1,7 +1,7 @@
 package com.smarttracker;
 
 public class HabitServer {
-    private HabitTracker tracker;
+    private final HabitTracker tracker;
 
     public HabitServer(){
         //Server creates its own internal HabitTracker, once initiated
@@ -10,9 +10,9 @@ public class HabitServer {
 
     //Reciever method, the Broker uses.
     public void handleMessage(HabitMessage message){
-        if ("ADD_HABIT".equals(message.getType())){
+        if ("ADD_HABIT".equals(message.type())){
             //Unpacking the data (fx "Drink water") and creates the habit.
-            Habit newHabit = new Habit(message.getData());
+            Habit newHabit = new Habit(message.data());
             this.tracker.addHabit(newHabit);
         }
     }

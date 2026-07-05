@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class HabitTracker {
-    private List<Habit> habits;
+    private final List<Habit> habits;
 
     public HabitTracker(){
         this.habits = new ArrayList<>();

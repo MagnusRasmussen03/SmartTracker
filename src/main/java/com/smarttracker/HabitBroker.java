@@ -1,7 +1,7 @@
 package com.smarttracker;
 
 public class HabitBroker {
-    private HabitServer server;
+    private final HabitServer server;
 
     //Telling the Broker which server it works for.
     public HabitBroker(HabitServer server){

@@ -8,7 +8,7 @@ public class HabitMessageTest {
     @Test
     void shouldCreateMessageWithTypeAndData() {
         HabitMessage msg = new HabitMessage("ADD_HABIT", "Løb 5 km");
-        assertEquals("ADD_HABIT", msg.getType());
-        assertEquals("Løb 5 km", msg.getData());
+        assertEquals("ADD_HABIT", msg.type());
+        assertEquals("Løb 5 km", msg.data());
     }
 }
