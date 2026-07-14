@@ -1,22 +1,24 @@
-# 1. Opsætning af A/B-testen
-set.seed(42) # Sikrer at vi får de samme "tilfældige" tal
-dage <- 30
+# Gruppe A er design A (ift HCI), Gruppe B er design B
+# Så vi kan se om designet ændrer noget i antallet af gennemførte vaner
 
-# 2. Simulerer data for to forskellige UI-designs
-# Gruppe A (Gammelt design) har en teoretisk succesrate på 60%
-gruppe_A <- rbinom(dage, 1, 0.60)
+# Hent argumenter (Java sender dem som to tekststrenge)
+args <- commandArgs(trailingOnly = TRUE)
 
-# Gruppe B (Nyt design) er bedre og har en teoretisk succesrate på 85%
-gruppe_B <- rbinom(dage, 1, 0.85)
+# Hvis der IKKE sendes argumenter med, bruger vi noget standard-testdata
+if (length(args) < 2) {
+  stop("ERROR: Wrong arguments!")
+}
+# Java sender data som f.eks. "1,0,1,1,0" 1=gennemført 2=ikke gennemført
+# Vi splitter teksten ved hvert komma (strsplit) og laver det om til tal (as.numeric)
+gruppe_A <- as.numeric(unlist(strsplit(args[1], ",")))
+gruppe_B <- as.numeric(unlist(strsplit(args[2], ",")))
 
-# 3. Klargør data til statistisk test
-# Vi tæller hvor mange 1-taller (fuldførte dage) der er i hver gruppe
+
+# Tæl succeser (antal 1-taller) og forsøg (antal dage i alt)
 succeser <- c(sum(gruppe_A), sum(gruppe_B))
-forsøg <- c(dage, dage)
+forsøg <- c(length(gruppe_A), length(gruppe_B))
 
-# 4. Udfører en Proportion Test (Hypotesetest)
-# R regner ud, om forskellen mellem gruppe A og B er statistisk signifikant
+# Kør A/B-testen (proportionstesten)
 ab_test_resultat <- prop.test(succeser, forsøg)
 
-# 5. Vis resultatet i konsollen
 print(ab_test_resultat)
