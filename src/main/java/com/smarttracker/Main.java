@@ -21,7 +21,9 @@ public class Main {
         System.out.println("\n----- Analytics Engine -----");
         System.out.println("Retrieving A/B-tests from R...");
 
+        //Dårligt design (fx lille grå "succes" knap)
         String designAData = "1,0,1,0,0,1,0,1,0,0,1,0,1,0,0";
+        //Godt design (fx stor neongrøn "succes" knap)
         String designBData = "1,1,1,0,1,1,1,1,0,1,1,1,1,1,1";
 
         AnalyticsService analyticsService = new AnalyticsService();
