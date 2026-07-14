@@ -15,7 +15,17 @@ public class Main {
         HabitMessage msg2 = new HabitMessage("ADD_HABIT", "Run 5 km");
         broker.sendMessage(msg2);
 
-        System.out.println("\n Backend Status");
+        System.out.println("\nBackend Status");
         System.out.println("Number of habits saved on the server: "+ server.getTotalHabits());
+
+        System.out.println("\n----- Analytics Engine -----");
+        System.out.println("Retrieving A/B-tests from R...");
+
+        AnalyticsService analyticsService = new AnalyticsService();
+        String abTestResult = analyticsService.runABTest();
+
+        System.out.println("Result:\n");
+        System.out.println(abTestResult);
+        System.out.println("----------------------------");
     }
 }
