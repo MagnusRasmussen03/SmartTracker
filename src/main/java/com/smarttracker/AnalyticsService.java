@@ -3,10 +3,12 @@ package com.smarttracker;
 public class AnalyticsService {
     public AnalyticsService() {
     }
-    public String runABTest() {
+    public String runABTest(String dataA, String dataB) {
         try {
             //Laver processen
-            ProcessBuilder pb = new ProcessBuilder("docker", "run", "--rm", "smarttrackeranalytics");
+            ProcessBuilder pb = new ProcessBuilder(
+                    "docker", "run", "--rm", "smarttrackeranalytics", dataA, dataB
+            );
 
             //Starter processen
             Process process = pb.start();

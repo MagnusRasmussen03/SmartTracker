@@ -11,7 +11,7 @@ class AnalyticsServiceTest {
         AnalyticsService analyticsService = new AnalyticsService();
 
         // Act
-        String result = analyticsService.runABTest();
+        String result = analyticsService.runABTest("1,0,1,1,0,1", "1,1,1,0,1,1");
 
         // Assert
         assertNotNull(result, "Docker result should not be null");

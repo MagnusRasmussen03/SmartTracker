@@ -8,4 +8,4 @@ WORKDIR /usr/src/app
 COPY analytics.R .
 
 # 4. Fortæl kassen, hvad den skal gøre, når den bliver startet op
-CMD ["Rscript", "analytics.R"]
+ENTRYPOINT ["Rscript", "analytics.R"]
